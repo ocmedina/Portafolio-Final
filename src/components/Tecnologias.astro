@@ -13,6 +13,9 @@ import Figma from "../icons/figma.astro";
 import NextJS from "../icons/NextJS.astro";
 import vscode from "../icons/vscode.astro";
 import Typescript from "../icons/Typescript.astro";
+import Java from "../icons/Java.astro";
+import Supabase from "../icons/Supabase.astro";
+import PostgreSQL from "../icons/PostgreSQL.astro";
 ---
 
 <section class="py-16 bg-slate-950 text-white">
@@ -45,6 +48,9 @@ import Typescript from "../icons/Typescript.astro";
           { name: "Next JS", Component: NextJS },
           { name: "Visual Studio Code", Component: vscode },
           { name: "Typescript", Component: Typescript },
+          { name: "Java", Component: Java },
+          { name: "Supabase", Component: Supabase },
+          { name: "PostgreSQL", Component: PostgreSQL },
         ].map(({ name, Component }) => (
           <div class="flex flex-col items-center gap-2 hover:scale-105 transition-transform duration-300 group">
             <Component class="w-16 h-16 md:w-20 md:h-20 drop-shadow-md group-hover:animate-bounce" />

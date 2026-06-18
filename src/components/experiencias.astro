@@ -1,6 +1,4 @@
 ---
-import { Briefcase, Rocket, GraduationCap, Calendar, Sparkles, Wrench, ChevronRight } from 'lucide-react';
-
 interface Experience {
   title: string;
   company: string;
@@ -13,196 +11,186 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    title: "Desarrollador Full Stack - FrontStock",
-    company: "Sistema de Gestión y Ventas para Negocios",
-    period: "2024 - Presente",
+    title: "Desarrollador Full Stack",
+    company: "FrontStock — Sistema de Gestión Comercial",
+    period: "2024 — Presente",
     type: "work",
-    description: "Sistema integral de gestión diseñado para pequeños y medianos comercios. Control completo de ventas, stock, clientes y finanzas de forma simple, rápida y confiable.",
+    description: "Sistema integral para pequeños y medianos comercios. Control completo de ventas, inventario, clientes y finanzas de forma simple, rápida y confiable.",
     achievements: [
-      "Desarrollo de sistema multiusuario con control de permisos",
-      "Implementación de gestión automática de inventario con alertas",
-      "Sistema de reportes e informes estadísticos en tiempo real",
+      "Sistema multiusuario con control granular de permisos",
+      "Gestión automática de inventario con alertas de stock mínimo",
+      "Reportes estadísticos e informes en tiempo real",
       "Gestión de cuentas corrientes y múltiples métodos de pago",
-      "Reducción de errores manuales y optimización de procesos comerciales"
     ],
     technologies: ["Next.js", "React", "Supabase", "PostgreSQL", "Tailwind CSS", "TypeScript"]
   },
   {
     title: "Desarrollador Web Full Stack",
-    company: "Freelance - Frontio Web Solutions",
-    period: "2024 - Presente",
+    company: "Frontio Web Solutions — Freelance",
+    period: "2024 — Presente",
     type: "freelance",
-    description: "Desarrollo de sitios web modernos y aplicaciones web para clientes locales y emprendedores.",
+    description: "Desarrollo de sitios web modernos y aplicaciones a medida para clientes locales y emprendedores, con foco en performance y experiencia de usuario.",
     achievements: [
-      "Creación de más de 5 proyectos web funcionales y escalables",
-      "Implementación de diseños responsivos y accesibles",
-      "Mejora en la presencia digital de emprendimientos locales",
-      "Reducción del 40% en tiempos de carga mediante optimización"
+      "Más de 5 proyectos web funcionales y escalables entregados",
+      "Diseños 100% responsivos y accesibles en todos los dispositivos",
+      "Reducción del 40% en tiempos de carga mediante optimización",
+      "Mejora tangible en la presencia digital de emprendimientos",
     ],
     technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Astro", "Vercel"]
   },
   {
     title: "Bootcamp Full Stack Developer",
-    company: "Instituto Tecnológico de Buenos Aires (ITBA)",
+    company: "ITBA — Instituto Tecnológico de Buenos Aires",
     period: "2024",
     type: "education",
-    description: "Programa intensivo de desarrollo web full stack con enfoque en tecnologías modernas.",
+    description: "Programa intensivo de 6 meses con enfoque en tecnologías modernas, metodologías ágiles y trabajo colaborativo en equipo.",
     achievements: [
-      "Completado con éxito el programa de 6 meses",
-      "Desarrollo de proyectos reales con metodologías ágiles",
-      "Trabajo colaborativo en equipo usando Git/GitHub",
-      "Aprendizaje de arquitecturas escalables y buenas prácticas"
+      "Completado exitosamente con metodologías Scrum/Agile",
+      "Proyectos reales con ciclos de desarrollo completos",
+      "Arquitecturas escalables y buenas prácticas de código",
+      "Trabajo colaborativo con Git y GitHub en equipos",
     ],
     technologies: ["React", "Node.js", "Express", "MongoDB", "Git", "Scrum"]
   },
   {
     title: "Tecnicatura en Programación",
-    company: "Universidad Tecnológica Nacional (UTN)",
-    period: "2024 - Presente",
+    company: "UTN — Universidad Tecnológica Nacional",
+    period: "2024 — Presente",
     type: "education",
-    description: "Carrera de grado enfocada en programación y desarrollo de software.",
+    description: "Carrera de grado con foco en programación orientada a objetos, estructuras de datos, algoritmos y desarrollo de software de calidad.",
     achievements: [
       "Cursando actualmente con excelentes calificaciones",
-      "Proyectos prácticos en Python y C++",
-      "Aprendizaje de estructuras de datos y algoritmos",
-      "Desarrollo de software orientado a objetos"
+      "Proyectos prácticos en Python, Java y C++",
+      "Estudio profundo de estructuras de datos y algoritmos",
+      "Principios de ingeniería de software y POO",
     ],
     technologies: ["Python", "C++", "Java", "SQL", "Git"]
   }
 ];
 
-const getTypeColor = (type: string) => {
-  switch (type) {
-    case "work":
-      return "bg-blue-500/20 border-blue-500 text-blue-400";
-    case "freelance":
-      return "bg-purple-500/20 border-purple-500 text-purple-400";
-    case "education":
-      return "bg-green-500/20 border-green-500 text-green-400";
-    default:
-      return "bg-gray-500/20 border-gray-500 text-gray-400";
-  }
-};
-
-const getTypeLabel = (type: string) => {
-  switch (type) {
-    case "work":
-      return "Trabajo";
-    case "freelance":
-      return "Freelance";
-    case "education":
-      return "Educación";
-    default:
-      return type;
-  }
+const typeConfig = {
+  work:      { label: "Trabajo",    accent: "#3B82F6", glow: "rgba(59,130,246,0.25)",  badge: "bg-blue-500/15 border-blue-500/40 text-blue-400",   dot: "bg-blue-500",   icon: "💼" },
+  freelance: { label: "Freelance",  accent: "#A855F7", glow: "rgba(168,85,247,0.25)", badge: "bg-purple-500/15 border-purple-500/40 text-purple-400", dot: "bg-purple-500", icon: "🚀" },
+  education: { label: "Educación",  accent: "#22C55E", glow: "rgba(34,197,94,0.25)",  badge: "bg-green-500/15 border-green-500/40 text-green-400",   dot: "bg-green-500",  icon: "🎓" },
 };
 ---
 
-<section id="experiencias" class="py-20 bg-slate-950 text-white">
-  <div class="max-w-6xl mx-auto px-4">
-    <h2 class="text-4xl font-bold mb-4 text-center flex items-center justify-center gap-3">
-      <Briefcase className="w-10 h-10 text-blue-400" client:load />
-      Experiencia
-    </h2>
-    <p class="text-center text-slate-400 mb-16 max-w-2xl mx-auto">
-      Mi trayectoria profesional y formación académica en el desarrollo web
-    </p>
+<section id="experiencias" class="py-24 bg-slate-950 text-white overflow-hidden">
+  <div class="max-w-5xl mx-auto px-6">
 
+    <!-- Header -->
+    <div class="text-center mb-20" data-animate="fade-down">
+      <span class="inline-block text-xs font-bold tracking-[0.3em] uppercase text-blue-400 mb-4 px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full">
+        Trayectoria
+      </span>
+      <h2 class="text-4xl md:text-5xl font-black mb-4">
+        Experiencia &amp; Formación
+      </h2>
+      <p class="text-slate-400 max-w-xl mx-auto text-lg">
+        Mi camino en el desarrollo web, proyectos reales y aprendizaje continuo.
+      </p>
+    </div>
+
+    <!-- Timeline -->
     <div class="relative">
-      <!-- Línea vertical del timeline -->
-      <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-blue-500 via-purple-500 to-transparent z-0"></div>
+      <!-- Línea central -->
+      <div class="hidden lg:block absolute left-1/2 -translate-x-px top-0 h-full w-px bg-gradient-to-b from-blue-500/60 via-purple-500/40 to-transparent"></div>
 
-      <div class="space-y-12">
-        {experiences.map((exp, index) => (
-          <div 
-            class={`relative ${index % 2 === 0 ? 'md:pr-1/2' : 'md:pl-1/2'}`}
-            data-animate="fade-up"
-          >
-            <div class={`flex ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8`}>
-              
-              <!-- Punto en el timeline -->
-              <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-slate-950 z-0 pulse-dot"></div>
-              
-              <!-- Contenido -->
-              <div class={`w-full ${index % 2 === 0 ? 'md:text-right md:pr-12' : 'md:pl-12'} bg-slate-900/50 backdrop-blur-sm p-6 rounded-xl border border-slate-800 hover:border-blue-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 group relative z-10`}>
-                
-                <!-- Header -->
-                <div class={`flex ${index % 2 === 0 ? 'md:flex-row-reverse' : 'md:flex-row'} flex-wrap items-center justify-between gap-4 mb-4`}>
-                  <span class={`px-3 py-1 text-xs font-semibold rounded-full border ${getTypeColor(exp.type)} flex items-center gap-1.5`}>
-                    {exp.type === "work" && <Briefcase className="w-3.5 h-3.5" client:load />}
-                    {exp.type === "freelance" && <Rocket className="w-3.5 h-3.5" client:load />}
-                    {exp.type === "education" && <GraduationCap className="w-3.5 h-3.5" client:load />}
-                    {getTypeLabel(exp.type)}
-                  </span>
-                  <span class="text-sm text-slate-400 font-mono flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4" client:load />
-                    {exp.period}
-                  </span>
-                </div>
+      <div class="space-y-10">
+        {experiences.map((exp, index) => {
+          const cfg = typeConfig[exp.type];
+          const isLeft = index % 2 === 0;
+          return (
+            <div class="relative" data-animate="fade-up" data-animate-delay={`${index * 100}`}>
 
-                <!-- Título y Empresa -->
-                <h3 class="text-2xl font-bold text-blue-400 mb-2 group-hover:text-blue-300 transition-colors">
-                  {exp.title}
-                </h3>
-                <p class="text-lg text-slate-300 mb-4 font-semibold">
-                  {exp.company}
-                </p>
-                
-                <!-- Descripción -->
-                <p class="text-slate-400 mb-4 leading-relaxed">
-                  {exp.description}
-                </p>
+              <!-- Dot on timeline (desktop) -->
+              <div
+                class={`hidden lg:flex absolute left-1/2 -translate-x-1/2 top-8 w-5 h-5 rounded-full border-4 border-slate-950 items-center justify-center z-10 timeline-dot ${cfg.dot}`}
+                style={`box-shadow: 0 0 16px ${cfg.accent}`}
+              ></div>
 
-                <!-- Logros -->
-                <div class="mb-4">
-                  <h4 class="text-sm font-semibold text-slate-200 mb-2 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-yellow-400" client:load />
-                    Logros destacados:
-                  </h4>
-                  <ul class={`space-y-2 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                    {exp.achievements.map((achievement) => (
-                      <li class="text-sm text-slate-400 flex items-start gap-2">
-                        <ChevronRight className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" client:load />
-                        <span>{achievement}</span>
+              <!-- Card container -->
+              <div class={`lg:flex ${isLeft ? 'lg:justify-start' : 'lg:justify-end'}`}>
+                <div
+                  class={`group relative lg:w-[46%] bg-slate-900/60 backdrop-blur-md border border-slate-800/80 rounded-2xl p-7 transition-all duration-500 hover:-translate-y-1 cursor-default`}
+                  style={`--glow: ${cfg.glow}; --accent: ${cfg.accent}`}
+                >
+                  <!-- Glow border on hover -->
+                  <div class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                       style={`box-shadow: 0 0 30px ${cfg.glow}, inset 0 0 30px ${cfg.glow}; border: 1px solid ${cfg.accent}40`}></div>
+
+                  <!-- Top row: badge + period -->
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <span class={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border ${cfg.badge}`}>
+                      <span>{cfg.icon}</span>
+                      {cfg.label}
+                    </span>
+                    <span class="text-xs text-slate-500 font-mono tracking-widest">
+                      📅 {exp.period}
+                    </span>
+                  </div>
+
+                  <!-- Title + Company -->
+                  <h3
+                    class="text-xl font-black mb-1 transition-colors duration-300 group-hover:text-white"
+                    style={`color: ${cfg.accent}`}
+                  >
+                    {exp.title}
+                  </h3>
+                  <p class="text-sm text-slate-400 font-semibold mb-4 tracking-wide">
+                    {exp.company}
+                  </p>
+
+                  <!-- Divider -->
+                  <div class="w-12 h-px mb-4" style={`background: ${cfg.accent}80`}></div>
+
+                  <!-- Description -->
+                  <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                    {exp.description}
+                  </p>
+
+                  <!-- Achievements -->
+                  <ul class="space-y-2 mb-5">
+                    {exp.achievements.map((ach) => (
+                      <li class="flex items-start gap-2 text-sm text-slate-300">
+                        <span class="mt-0.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background: ${cfg.accent}; box-shadow: 0 0 6px ${cfg.accent}`}></span>
+                        {ach}
                       </li>
                     ))}
                   </ul>
-                </div>
 
-                <!-- Tecnologías -->
-                <div>
-                  <h4 class="text-sm font-semibold text-slate-200 mb-2 flex items-center gap-1.5">
-                    <Wrench className="w-4 h-4 text-blue-400" client:load />
-                    Tecnologías:
-                  </h4>
-                  <div class={`flex flex-wrap gap-2 ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
+                  <!-- Tech badges -->
+                  <div class="flex flex-wrap gap-2">
                     {exp.technologies.map((tech) => (
-                      <span class="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded border border-slate-700 hover:border-blue-500 transition-colors">
+                      <span class="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-400 border border-slate-700/60 hover:border-slate-500 transition-colors duration-200 font-mono">
                         {tech}
                       </span>
                     ))}
                   </div>
+
+                  <!-- Connector line to center (desktop) -->
+                  <div
+                    class={`hidden lg:block absolute top-9 h-px w-[calc(100%_/_0.46_*_0.04)] ${isLeft ? 'left-full' : 'right-full'}`}
+                    style={`background: linear-gradient(${isLeft ? 'to right' : 'to left'}, ${cfg.accent}60, transparent); width: 3.5rem`}
+                  ></div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
+
   </div>
 </section>
 
 <style>
-  @keyframes pulse-dot {
-    0%, 100% {
-      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
-    }
-    50% {
-      box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
-    }
+  .timeline-dot {
+    animation: pulse-glow 2.5s ease-in-out infinite;
   }
 
-  .pulse-dot {
-    animation: pulse-dot 2s infinite;
+  @keyframes pulse-glow {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50%       { transform: translateX(-50%) scale(1.25); }
   }
 </style>
