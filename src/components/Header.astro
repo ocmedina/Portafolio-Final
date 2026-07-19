@@ -1,5 +1,5 @@
 ---
-const title = "";
+const title = "OM";
 const navLinks = [
   { name: "Inicio", href: "#inicio" },
   { name: "Sobre mí", href: "#sobre-mi" },
@@ -12,86 +12,193 @@ const navLinks = [
 ---
 
 <header
-  class="sticky top-0 z-50 bg-gray-900 shadow-md transition-colors duration-300"
+  id="main-header"
+  class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-5xl rounded-2xl border border-white/5 bg-slate-950/40 backdrop-blur-md shadow-2xl transition-all duration-500 py-3 px-6"
 >
-  <div class="container mx-auto px-4 py-4">
-    <div class="flex items-center justify-between">
-      <!-- Logo -->
-      <div class="flex items-center space-x-2">
-        <img src="/logo2.png" alt="Logo" class="w-20 h-auto object-contain" />
-        <a
-          href="/"
-          class="text-xl font-bold text-white hover:text-blue-400 transition-colors"
-        >
-          {title}
-        </a>
+  <div class="flex items-center justify-between">
+    <!-- Logo / Brand -->
+    <a href="/" class="flex items-center space-x-3 group focus:outline-none">
+      <div class="relative w-10 h-10 overflow-hidden rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center transition-all duration-300 group-hover:border-indigo-500/50 group-hover:shadow-[0_0_15px_rgba(99,102,241,0.4)]">
+        <img src="/logo2.png" alt="Logo" class="w-8 h-auto object-contain transition-transform duration-500 group-hover:scale-110" />
       </div>
+      <span class="text-lg font-black tracking-wider text-white transition-colors duration-300 group-hover:text-indigo-400">
+        {title}
+      </span>
+    </a>
 
-      <!-- Navegación desktop -->
-      <nav class="hidden md:flex flex-grow justify-center space-x-8">
-        {
-          navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-white hover:text-blue-400 font-medium transition-colors relative group"
-            >
-              {link.name}
-              <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))
-        }
-      </nav>
-
-      <!-- Botones -->
-      <div class="flex items-center space-x-4">
-        <!-- Botón menú móvil -->
-        <button
-          id="mobile-menu-button"
-          class="md:hidden text-white hover:bg-gray-700 rounded-lg p-2 transition-colors"
-          aria-label="Abrir menú móvil"
-        >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Menú móvil -->
-    <nav id="mobile-menu" class="hidden md:hidden mt-4 space-y-2 pb-4">
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-1">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="block py-2 px-4 text-white hover:bg-gray-700 rounded transition-colors"
+            class="nav-item text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-white px-4 py-2 rounded-xl transition-all duration-300 relative"
+          >
+            {link.name}
+            <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-0 h-1 rounded-full bg-indigo-500 transition-all duration-300 opacity-0 nav-underline" />
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Right Side Actions (Mobile toggle) -->
+    <div class="flex items-center space-x-3">
+      <a
+        href="#contacto"
+        class="hidden sm:inline-flex text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl bg-indigo-600/90 hover:bg-indigo-600 text-white border border-indigo-500/30 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(99,102,241,0.4)]"
+      >
+        Hablemos
+      </a>
+
+      <!-- Mobile menu button -->
+      <button
+        id="mobile-menu-button"
+        class="md:hidden text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl p-2.5 border border-white/5 transition-all duration-300"
+        aria-label="Abrir menú móvil"
+      >
+        <svg
+          class="w-5 h-5 transition-transform duration-300"
+          id="menu-hamburger-icon"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-menu"
+    class="hidden md:hidden overflow-hidden transition-all duration-500 max-h-0"
+  >
+    <div class="pt-4 pb-2 space-y-1.5 border-t border-white/5 mt-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="mobile-nav-link block py-3 px-4 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-all duration-300"
           >
             {link.name}
           </a>
         ))
       }
-    </nav>
-  </div>
-
-  <!-- Script para el botón del menú -->
-  <script is:inline>
-    document.addEventListener("DOMContentLoaded", () => {
-      const menuBtn = document.getElementById("mobile-menu-button");
-      const menu = document.getElementById("mobile-menu");
-
-      if (menuBtn && menu) {
-        menuBtn.addEventListener("click", () => {
-          menu.classList.toggle("hidden");
-        });
-      }
-    });
-  </script>
+      <a
+        href="#contacto"
+        class="mobile-nav-link block text-center py-3.5 px-4 text-sm font-bold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl transition-all duration-300"
+      >
+        Contáctame
+      </a>
+    </div>
+  </nav>
 </header>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.getElementById("main-header");
+    const menuBtn = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
+    const hamburgerIcon = document.getElementById("menu-hamburger-icon");
+
+    // Header scroll animation
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        header.classList.remove("bg-slate-950/40", "top-4");
+        header.classList.add("bg-slate-950/80", "top-2", "shadow-indigo-950/20", "backdrop-blur-xl");
+      } else {
+        header.classList.remove("bg-slate-950/80", "top-2", "shadow-indigo-950/20", "backdrop-blur-xl");
+        header.classList.add("bg-slate-950/40", "top-4");
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    // Mobile Menu toggle with smooth animation
+    if (menuBtn && menu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = menu.classList.contains("max-h-[400px]");
+        
+        if (isOpen) {
+          menu.style.maxHeight = "0px";
+          menu.classList.remove("max-h-[400px]");
+          setTimeout(() => menu.classList.add("hidden"), 500);
+          if (hamburgerIcon) {
+            hamburgerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />`;
+          }
+        } else {
+          menu.classList.remove("hidden");
+          // trigger layout reflow
+          menu.offsetHeight; 
+          menu.style.maxHeight = "400px";
+          menu.classList.add("max-h-[400px]");
+          if (hamburgerIcon) {
+            hamburgerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />`;
+          }
+        }
+      });
+
+      // Close menu when clicking links
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+      mobileLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          menu.style.maxHeight = "0px";
+          menu.classList.remove("max-h-[400px]");
+          setTimeout(() => menu.classList.add("hidden"), 500);
+          if (hamburgerIcon) {
+            hamburgerIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />`;
+          }
+        });
+      });
+    }
+
+    // Scroll active link styling
+    const sections = document.querySelectorAll("section[id]");
+    const navItems = document.querySelectorAll(".nav-item");
+
+    window.addEventListener("scroll", () => {
+      let currentId = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= sectionTop - 120) {
+          currentId = section.getAttribute("id");
+        }
+      });
+
+      navItems.forEach((item) => {
+        const href = item.getAttribute("href");
+        const underline = item.querySelector(".nav-underline");
+        if (href === `#${currentId}`) {
+          item.classList.add("text-indigo-400");
+          item.classList.remove("text-slate-300");
+          if (underline) {
+            underline.style.width = "16px";
+            underline.style.opacity = "1";
+          }
+        } else {
+          item.classList.remove("text-indigo-400");
+          item.classList.add("text-slate-300");
+          if (underline) {
+            underline.style.width = "0px";
+            underline.style.opacity = "0";
+          }
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .nav-item:hover .nav-underline {
+    width: 16px;
+    opacity: 1;
+  }
+</style>

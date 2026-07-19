@@ -1,98 +1,151 @@
-<section id="about" class="py-20 bg-transparent text-white overflow-hidden">
-  <h2
-    class="text-4xl font-bold mb-16 text-center text-slate-100"
-    data-animate="fade-down"
-  >
-    Sobre mí
-  </h2>
+---
+---
 
-  <div
-    class="flex flex-col md:flex-row items-start justify-center gap-12 max-w-6xl mx-auto px-6"
-  >
-    <!-- Imagen -->
-    <div class="hidden md:block" data-animate="fade-right">
-      <img
-        src="/Hero-Image.jpg"
-        alt="Octavio"
-        class="h-[60vh] w-[30vh] object-cover rounded-xl shadow-2xl"
-      />
+<section id="sobre-mi" class="py-24 relative overflow-hidden">
+  <!-- Glowing background details -->
+  <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-16" data-animate="fade-down">
+      <span class="inline-block text-xs font-bold tracking-[0.3em] uppercase text-indigo-400 mb-4 px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full">
+        Conóceme
+      </span>
+      <h2 class="text-4xl md:text-5xl font-black mb-4">Sobre Mí</h2>
+      <div class="w-12 h-1 bg-indigo-500 mx-auto rounded-full"></div>
     </div>
 
-    <!-- Línea decorativa animada -->
-    <div
-      class="hidden md:flex w-[2px] h-[60vh] bg-gradient-to-b from-white/10 via-white to-white/10 rounded-full animate-pulse"
-    >
-    </div>
-
-    <!-- Texto con animaciones -->
-    <div
-      class="text-slate-100 w-full md:w-[50%] space-y-8"
-      data-animate="fade-left"
-    >
-      <p class="text-base leading-relaxed">
-        Soy <strong>Octavio Medina</strong>, <strong
-          >desarrollador web full stack</strong
-        > . Me apasiona crear experiencias
-        digitales que combinen funcionalidad, estética y rendimiento.
-      </p>
-
-      <div
-        class="p-4 bg-slate-800/30 rounded-lg border border-slate-700/50 hover:border-blue-500/50 transition-all duration-300"
-      >
-        <div class="flex items-center gap-3 mb-3">
-          <div class="p-2 bg-blue-500/20 rounded-lg">
-            <svg
-              class="w-6 h-6 text-blue-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-              ></path>
-            </svg>
+    <!-- Bento Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      
+      <!-- Left side: Biography & details in Bento style (8 cols on lg) -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        
+        <!-- Bio Card -->
+        <div 
+          class="glass-panel rounded-3xl p-8 hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between"
+          data-animate="fade-right"
+        >
+          <div class="space-y-4">
+            <h3 class="text-2xl font-bold text-white">Mi historia</h3>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+              Soy <strong class="text-white font-bold">Octavio Medina</strong>, un apasionado <strong class="text-indigo-400 font-semibold">desarrollador web full stack</strong>. Me encanta diseñar y construir aplicaciones web interactivas y funcionales, cuidando siempre los detalles estéticos, la optimización del rendimiento y una escritura limpia del código.
+            </p>
+            <p class="text-slate-400 leading-relaxed text-sm">
+              Mi objetivo es aportar soluciones innovadoras que superen las expectativas y resuelvan problemas reales para negocios y usuarios.
+            </p>
           </div>
-          <h3 class="font-bold text-lg text-blue-400">Formación</h3>
         </div>
-        <p class="text-sm leading-relaxed text-slate-300">
-          Estudio programación y diseño web de forma autodidacta. Completé un <strong
-            >Bootcamp Full Stack</strong
-          > en el <strong>ITBA</strong> y actualmente curso la <strong
-            >Tecnicatura en Programación</strong
-          > en la <strong>UTN</strong>.
-        </p>
+
+        <!-- Two small Bento grid boxes in a row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Education Card -->
+          <div 
+            class="glass-panel rounded-3xl p-6 hover:border-indigo-500/30 transition-all duration-300"
+            data-animate="fade-up"
+            data-animate-delay="100"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  stroke-width="2.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                  ></path>
+                </svg>
+              </div>
+              <h4 class="font-bold text-lg text-white">Formación</h4>
+            </div>
+            <ul class="space-y-4 text-xs md:text-sm text-slate-300">
+              <li class="relative pl-4 border-l border-indigo-500/30">
+                <span class="absolute left-[-4.5px] top-1.5 w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span class="font-semibold text-white block">Tecnicatura en Programación</span>
+                <span class="text-[10px] text-slate-500 block">UTN • Cursando actualmente</span>
+              </li>
+              <li class="relative pl-4 border-l border-indigo-500/30">
+                <span class="absolute left-[-4.5px] top-1.5 w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span class="font-semibold text-white block">Bootcamp Full Stack</span>
+                <span class="text-[10px] text-slate-500 block">ITBA • Completado</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Soft Skills Card -->
+          <div 
+            class="glass-panel rounded-3xl p-6 hover:border-purple-500/30 transition-all duration-300"
+            data-animate="fade-up"
+            data-animate-delay="200"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div class="p-2.5 bg-purple-500/10 border border-purple-500/20 rounded-xl text-purple-400">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  stroke-width="2.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                  ></path>
+                </svg>
+              </div>
+              <h4 class="font-bold text-lg text-white">Habilidades Blandas</h4>
+            </div>
+            
+            <!-- Tags for soft skills -->
+            <div class="flex flex-wrap gap-2 pt-1.5">
+              {
+                [
+                  "Trabajo en Equipo",
+                  "Adaptabilidad Rápida",
+                  "Proactividad",
+                  "Aprendizaje Continuo",
+                  "Resolución de Problemas",
+                  "Responsabilidad",
+                ].map((skill) => (
+                  <span class="text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-white/5 text-slate-300 font-medium hover:border-purple-500/30 hover:text-white transition-all duration-300">
+                    {skill}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div
-        class="p-4 bg-slate-800/30 rounded-lg border border-slate-700/50 hover:border-purple-500/50 transition-all duration-300"
-      >
-        <div class="flex items-center gap-3 mb-3">
-          <div class="p-2 bg-purple-500/20 rounded-lg">
-            <svg
-              class="w-6 h-6 text-purple-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-              ></path>
-            </svg>
+      <!-- Right side: Custom vertical image container (4 cols on lg) -->
+      <div class="lg:col-span-4 flex items-center justify-center" data-animate="fade-left">
+        <div class="relative w-full h-full min-h-[350px] lg:min-h-full rounded-3xl p-1 bg-gradient-to-b from-white/10 to-white/5 border border-white/10 overflow-hidden shadow-2xl group flex items-stretch">
+          <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 z-0"></div>
+          
+          <div class="w-full rounded-[22px] overflow-hidden relative flex items-stretch">
+            <img
+              src="/Hero-Image.jpg"
+              alt="Octavio Medina"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
+            />
+            <!-- Gradient Overlay inside image -->
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 right-6 text-center space-y-1">
+              <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-indigo-400 font-mono">Diseño &amp; Desarrollo</span>
+              <h4 class="text-lg font-black text-white">Creando experiencias interactivas</h4>
+            </div>
           </div>
-          <h3 class="font-bold text-lg text-purple-400">Habilidades Blandas</h3>
         </div>
-        <p class="text-sm leading-relaxed text-slate-300">
-          Me adapto rápido a nuevos entornos, disfruto trabajar en equipo y me
-          considero responsable, proactivo y con muchas ganas de seguir
-          aprendiendo nuevas tecnologías.
-        </p>
       </div>
+      
     </div>
   </div>
 </section>

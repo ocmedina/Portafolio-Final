@@ -5,6 +5,8 @@ interface Stat {
   number: number;
   label: string;
   suffix?: string;
+  icon: any;
+  colorClass: string;
 }
 
 const stats: Stat[] = [
@@ -12,123 +14,76 @@ const stats: Stat[] = [
     number: 3,
     label: "Años de Experiencia",
     suffix: "+",
+    icon: Rocket,
+    colorClass: "from-indigo-500 to-purple-500 text-indigo-400",
   },
   {
     number: 8,
     label: "Proyectos Completados",
     suffix: "+",
+    icon: Briefcase,
+    colorClass: "from-purple-500 to-pink-500 text-purple-400",
   },
   {
     number: 14,
     label: "Tecnologías Dominadas",
     suffix: "+",
+    icon: Zap,
+    colorClass: "from-pink-500 to-cyan-500 text-pink-400",
   },
   {
     number: 100,
-    label: "Taza de Café",
+    label: "Tazas de Café",
     suffix: "+",
+    icon: Coffee,
+    colorClass: "from-cyan-500 to-indigo-500 text-cyan-400",
   },
 ];
 ---
 
-<section class="py-16 bg-gradient-to-b from-slate-950 to-slate-900">
-  <div class="max-w-6xl mx-auto px-4">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-      <div
-        class="text-center p-6 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700 hover:border-blue-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20"
-        data-animate="zoom-in"
-        data-animate-delay={0}
-      >
-        <div class="flex justify-center mb-3">
-          <Rocket className="w-10 h-10 text-blue-400" client:load />
-        </div>
-        <div
-          class="text-4xl md:text-5xl font-bold text-blue-400 mb-2 counter-wrapper"
-        >
-          <span
-            class="counter"
-            data-target={stats[0].number}
-            data-suffix={stats[0].suffix || ""}
-          >
-            0
-          </span>
-        </div>
-        <p class="text-slate-300 text-sm md:text-base font-medium">
-          {stats[0].label}
-        </p>
-      </div>
+<section class="py-20 relative overflow-hidden bg-slate-950/40 border-y border-white/5">
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/5 to-transparent pointer-events-none"></div>
 
-      <div
-        class="text-center p-6 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700 hover:border-blue-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20"
-        data-animate="zoom-in"
-        data-animate-delay={100}
-      >
-        <div class="flex justify-center mb-3">
-          <Briefcase className="w-10 h-10 text-blue-400" client:load />
-        </div>
-        <div
-          class="text-4xl md:text-5xl font-bold text-blue-400 mb-2 counter-wrapper"
-        >
-          <span
-            class="counter"
-            data-target={stats[1].number}
-            data-suffix={stats[1].suffix || ""}
-          >
-            0
-          </span>
-        </div>
-        <p class="text-slate-300 text-sm md:text-base font-medium">
-          {stats[1].label}
-        </p>
-      </div>
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        stats.map((stat, index) => {
+          const IconComponent = stat.icon;
+          return (
+            <div
+              class="group relative glass-panel rounded-3xl p-6 hover:border-indigo-500/30 transition-all duration-500 flex flex-col items-center text-center overflow-hidden"
+              data-animate="zoom-in"
+              data-animate-delay={index * 100}
+            >
+              <!-- Icon Container with floating effect -->
+              <div class="relative w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:border-indigo-500/30 transition-all duration-500">
+                <!-- Radial glow under icon -->
+                <div class="absolute inset-0.5 rounded-[14px] bg-slate-900 z-0"></div>
+                <div class="absolute inset-0 rounded-2xl bg-gradient-to-tr opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none" style="background-image: linear-gradient(to top right, #6366f1, #d946ef)"></div>
+                
+                <IconComponent className={`w-6 h-6 relative z-10 transition-transform duration-500 group-hover:rotate-12 ${stat.colorClass.split(" ").pop()}`} />
+              </div>
 
-      <div
-        class="text-center p-6 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700 hover:border-blue-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20"
-        data-animate="zoom-in"
-        data-animate-delay={200}
-      >
-        <div class="flex justify-center mb-3">
-          <Zap className="w-10 h-10 text-blue-400" client:load />
-        </div>
-        <div
-          class="text-4xl md:text-5xl font-bold text-blue-400 mb-2 counter-wrapper"
-        >
-          <span
-            class="counter"
-            data-target={stats[2].number}
-            data-suffix={stats[2].suffix || ""}
-          >
-            0
-          </span>
-        </div>
-        <p class="text-slate-300 text-sm md:text-base font-medium">
-          {stats[2].label}
-        </p>
-      </div>
+              <!-- Stat counter -->
+              <div class="text-4xl md:text-5xl font-black tracking-tight mb-1 font-mono">
+                <span
+                  class="counter text-transparent bg-clip-text bg-gradient-to-r"
+                  class:list={[stat.colorClass.split(" ").slice(0, 2).join(" ")]}
+                  data-target={stat.number}
+                  data-suffix={stat.suffix || ""}
+                >
+                  0
+                </span>
+              </div>
 
-      <div
-        class="text-center p-6 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700 hover:border-blue-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20"
-        data-animate="zoom-in"
-        data-animate-delay={300}
-      >
-        <div class="flex justify-center mb-3">
-          <Coffee className="w-10 h-10 text-blue-400" client:load />
-        </div>
-        <div
-          class="text-4xl md:text-5xl font-bold text-blue-400 mb-2 counter-wrapper"
-        >
-          <span
-            class="counter"
-            data-target={stats[3].number}
-            data-suffix={stats[3].suffix || ""}
-          >
-            0
-          </span>
-        </div>
-        <p class="text-slate-300 text-sm md:text-base font-medium">
-          {stats[3].label}
-        </p>
-      </div>
+              <!-- Stat Label -->
+              <p class="text-slate-400 text-xs md:text-sm font-semibold uppercase tracking-wider">
+                {stat.label}
+              </p>
+            </div>
+          );
+        })
+      }
     </div>
   </div>
 </section>
@@ -137,31 +92,36 @@ const stats: Stat[] = [
   document.addEventListener("DOMContentLoaded", () => {
     const counters = document.querySelectorAll(".counter");
 
-    const animateCounter = (counter: Element) => {
+    const animateCounter = (counter: HTMLElement) => {
       const target = parseInt(counter.getAttribute("data-target") || "0");
       const suffix = counter.getAttribute("data-suffix") || "";
-      const duration = 2000; // 2 segundos
-      const frameDuration = 1000 / 60; // 60fps
-      const totalFrames = Math.round(duration / frameDuration);
-      let frame = 0;
+      const duration = 1800; // Animation duration in ms
+      const startTime = performance.now();
 
-      const counterAnimation = setInterval(() => {
-        frame++;
-        const progress = frame / totalFrames;
-        const currentValue = Math.round(target * progress);
+      const updateCounter = (currentTime: number) => {
+        const elapsedTime = currentTime - startTime;
+        const progress = Math.min(elapsedTime / duration, 1);
+        
+        // Easing function (easeOutQuad)
+        const easedProgress = progress * (2 - progress);
+        const currentValue = Math.round(target * easedProgress);
 
         counter.textContent = currentValue + suffix;
 
-        if (frame === totalFrames) {
-          clearInterval(counterAnimation);
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = target + suffix;
         }
-      }, frameDuration);
+      };
+
+      requestAnimationFrame(updateCounter);
     };
 
-    // Intersection Observer para iniciar la animación cuando sea visible
+    // Intersection Observer for performance
     const observerOptions = {
       root: null,
-      threshold: 0.5,
+      threshold: 0.1,
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
@@ -171,22 +131,16 @@ const stats: Stat[] = [
           countersInView.forEach((counter) => {
             if (!counter.classList.contains("animated")) {
               counter.classList.add("animated");
-              animateCounter(counter);
+              animateCounter(counter as HTMLElement);
             }
           });
+          observer.unobserve(entry.target);
         }
       });
     };
 
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-
-    // Observar la sección de estadísticas
-    const statsSection = document
-      .querySelector(".counter-wrapper")
-      ?.closest("section");
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const statsSection = document.querySelector(".counter")?.closest("section");
     if (statsSection) {
       observer.observe(statsSection);
     }
