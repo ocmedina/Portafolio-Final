@@ -1,0 +1,113 @@
+---
+import { Image } from "astro:assets";
+import { filters, projects } from "../data/projects";
+import Icon from "./Icon.astro";
+---
+
+<section id="proyectos" class="section">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+      <h2 class="section-title">Proyectos</h2>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tecnología">
+        {
+          ["Todos", ...filters].map((name, i) => (
+            <button
+              type="button"
+              data-filter={i === 0 ? "" : name}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="min-h-10 rounded-lg border border-line px-3.5 font-medium text-muted transition-colors hover:border-accent hover:text-ink aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
+            >
+              {name}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <p id="filter-status" class="sr-only" role="status"></p>
+
+    <ul class="mt-12 border-t border-line">
+      {
+        projects.map((project) => (
+          <li
+            data-tech={project.tech.join("|")}
+            class="grid gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 md:py-10"
+          >
+            <div
+              class="plate relative aspect-[16/10] overflow-hidden rounded-xl"
+              style={project.plate && `background:${project.plate}`}
+            >
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={`Logo de ${project.title}`}
+                  width={480}
+                  densities={[1, 2]}
+                  class:list={[
+                    "absolute inset-0 size-full",
+                    project.fit === "contain" ? "object-contain p-3" : "object-cover",
+                  ]}
+                />
+              ) : (
+                <div aria-hidden="true" class="on-brand absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+                  <p class="text-3xl font-bold tracking-tight [font-stretch:118%] sm:text-4xl">
+                    {project.title}
+                  </p>
+                  <p class="font-medium text-white/90">{project.modules?.join(", ")}</p>
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-col">
+              <h3 class="text-2xl md:text-3xl">{project.title}</h3>
+              <p class="mt-1 font-medium text-muted">{project.kind}</p>
+              <p class="mt-4 max-w-[62ch]">{project.description}</p>
+              <p class="mt-4 text-sm text-muted">{project.tech.join(" · ")}</p>
+              <p class="mt-5 flex gap-6 md:mt-auto md:pt-5">
+                <a
+                  class="link inline-flex items-center gap-1"
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Ver sitio
+                  <span class="sr-only">de {project.title}</span>
+                  <Icon name="external" class="size-4" />
+                </a>
+                {project.repo && (
+                  <a class="link" href={project.repo} target="_blank" rel="noopener">
+                    Código<span class="sr-only"> de {project.title}</span>
+                  </a>
+                )}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  :global([data-theme="dark"]) .plate {
+    filter: brightness(0.92);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const items = document.querySelectorAll<HTMLElement>("[data-tech]");
+  const status = document.getElementById("filter-status");
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      let visible = 0;
+      items.forEach((item) => {
+        item.hidden = !!filter && !item.dataset.tech?.split("|").includes(filter);
+        if (!item.hidden) visible++;
+      });
+      if (status) status.textContent = `${visible} proyectos`;
+    }),
+  );
+</script>

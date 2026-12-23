@@ -1,100 +1,75 @@
 ---
-import Header from "../components/Header.astro";
+import "../styles/global.css";
+import archivo from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import Footer from "../components/Footer.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
-import BackToTop from "../components/BackToTop.astro";
-import ScrollProgress from "../components/ScrollProgress.astro";
+import Header from "../components/Header.astro";
+import { site } from "../data/site";
 
 interface Props {
-  title: string;
-  description: string;
-  image?: string;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
 }
 
-const { title, description, image = "/og-image.jpg" } = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  url: Astro.site,
+  sameAs: [site.github, site.linkedin],
+  address: { "@type": "PostalAddress", addressRegion: "Mendoza", addressCountry: "AR" },
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR" id="top">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/logo-min.png" />
-    <meta name="generator" content={Astro.generator} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Antes de pintar, para que no parpadee el tema equivocado
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ??
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
 
-    <!-- SEO Meta Tags -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.site)} />
-
-    <!-- Additional Meta Tags -->
-    <meta name="author" content="Octavio Medina" />
-    <meta
-      name="keywords"
-      content="desarrollador web, full stack, frontend, react, astro, portafolio, Octavio Medina"
-    />
-
-    <!-- Performance Optimizations -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
-
-    <!-- Preload critical assets -->
-    <link rel="preload" as="image" href="/logo2.png" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
-  <body class="bg-slate-950 text-slate-100 relative min-h-screen antialiased cyber-grid overflow-x-hidden">
-    <!-- Skip to main content for accessibility -->
+  <body class="font-sans antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-xl"
+      class="btn btn-brand sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
     >
-      Saltar al contenido principal
+      Saltar al contenido
     </a>
-
-    <!-- Mouse reactive radial glow -->
-    <div id="interactive-glow" class="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 opacity-50"></div>
-
-    <!-- Ambient background light leaks -->
-    <div class="pointer-events-none absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-500/10 blur-[120px]"></div>
-    <div class="pointer-events-none absolute top-[30%] right-[-10%] w-[60%] h-[60%] rounded-full bg-purple-500/5 blur-[150px]"></div>
-    <div class="pointer-events-none absolute bottom-[10%] left-[-20%] w-[50%] h-[50%] rounded-full bg-cyan-500/5 blur-[120px]"></div>
-
-    <ScrollProgress />
-
     <Header />
-
-    <main id="main-content" class="relative z-10">
+    <main id="main-content">
       <slot />
     </main>
-
     <Footer />
-    <ThemeToggle />
-    <BackToTop />
-
-    <script is:inline>
-      // Cursor glow tracker
-      const glowElement = document.getElementById("interactive-glow");
-      if (glowElement) {
-        window.addEventListener("mousemove", (e) => {
-          glowElement.style.background = `radial-gradient(800px at ${e.clientX}px ${e.clientY}px, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.03) 40%, transparent 80%)`;
-        });
-      }
-    </script>
   </body>
 </html>

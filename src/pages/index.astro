@@ -1,53 +1,18 @@
 ---
-import "../styles/global.css";
-import Layout from "../layouts/Layout.astro";
-import ScrollAnimations from "../components/ScrollAnimations.astro";
-import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
-import Stats from "../components/Stats.astro";
-import SectionContainer from "../components/SectionContainer.astro";
-import Tecnologias from "../components/Tecnologias.astro";
-import Proyectos from "../components/Proyectos.astro";
-import Experiencias from "../components/experiencias.astro";
-import Certificados from "../components/certificados.astro";
-import Contacto from "../components/Contacto.astro";
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Stack from "../components/Stack.astro";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout
-  title="Octavio Medina - Desarrollador Web Full Stack"
-  description="Portafolio de Octavio Medina, desarrollador web full stack especializado en frontend. React, Astro, Next.js, TypeScript y más."
->
-  <ScrollAnimations>
-    <SectionContainer>
-      <Hero />
-      <slot />
-    </SectionContainer>
-
-    <SectionContainer id="sobre-mi">
-      <About />
-    </SectionContainer>
-
-    <!-- Estadísticas animadas -->
-    <Stats />
-
-    <SectionContainer id="tecnologias">
-      <Tecnologias />
-    </SectionContainer>
-
-    <SectionContainer id="experiencias">
-      <Experiencias />
-    </SectionContainer>
-
-    <SectionContainer id="proyectos">
-      <Proyectos />
-    </SectionContainer>
-
-    <SectionContainer id="certificados">
-      <Certificados />
-    </SectionContainer>
-
-    <SectionContainer id="contacto">
-      <Contacto />
-    </SectionContainer>
-  </ScrollAnimations>
+<Layout>
+  <Hero />
+  <Projects />
+  <Experience />
+  <Stack />
+  <About />
+  <Contact />
 </Layout>

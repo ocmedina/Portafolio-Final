@@ -1,0 +1,28 @@
+---
+import { stack } from "../data/stack";
+---
+
+<section id="tecnologias" class="section">
+  <div class="wrap">
+    <h2 class="section-title">Tecnologías</h2>
+    <dl class="mt-12 grid gap-10 md:gap-8">
+      {
+        stack.map(({ label, items }) => (
+          <div class="grid gap-4 md:grid-cols-[11rem_1fr] md:gap-8">
+            <dt class="text-xl font-bold">{label}</dt>
+            <dd>
+              <ul class="flex flex-wrap gap-x-7 gap-y-4">
+                {items.map(({ name, icon: TechIcon }) => (
+                  <li class="flex items-center gap-2.5 text-lg font-medium">
+                    <TechIcon width={26} height={26} aria-hidden="true" />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
