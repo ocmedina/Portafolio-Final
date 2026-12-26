@@ -1,26 +1,25 @@
 {
-  "name": "absolute-astronaut",
+  "name": "portafolio-octavio-medina",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/react": "^5.0.7",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@tailwindcss/vite": "^4.1.11",
     "astro": "^6.4.8",
-    "lucide-react": "^0.525.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@tailwindcss/line-clamp": "^0.4.4",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.11"
+    "@astrojs/check": "^0.9.12",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.9.3"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

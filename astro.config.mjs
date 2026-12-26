@@ -1,16 +1,13 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import react from "@astrojs/react";
 
 export default defineConfig({
-  site: 'https://tu-dominio.com', // Actualiza con tu dominio real
-  integrations: [react()],
+  // Si cambiás de dominio, actualizá también public/robots.txt
+  site: "https://octamedinadev.vercel.app",
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
-  },
-  image: {
-    // Optimización de imágenes
-    remotePatterns: [{ protocol: "https" }],
   },
 });

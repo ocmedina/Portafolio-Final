@@ -1,151 +1,72 @@
 ---
+import { Image } from "astro:assets";
+import foto from "../assets/octavio/lago.jpg";
+import { certificates, education } from "../data/experience";
+import Icon from "./Icon.astro";
 ---
 
-<section id="sobre-mi" class="py-24 relative overflow-hidden">
-  <!-- Glowing background details -->
-  <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+<section id="sobre-mi" class="section border-t border-line bg-surface">
+  <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+    <Image
+      src={foto}
+      alt="Octavio Medina frente a un lago al atardecer"
+      width={440}
+      densities={[1, 1.9]}
+      class="aspect-[4/5] w-full max-w-md rounded-xl object-cover object-[50%_70%] lg:sticky lg:top-24"
+    />
 
-  <div class="max-w-6xl mx-auto px-6">
-    <!-- Header -->
-    <div class="text-center mb-16" data-animate="fade-down">
-      <span class="inline-block text-xs font-bold tracking-[0.3em] uppercase text-indigo-400 mb-4 px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full">
-        Conóceme
-      </span>
-      <h2 class="text-4xl md:text-5xl font-black mb-4">Sobre Mí</h2>
-      <div class="w-12 h-1 bg-indigo-500 mx-auto rounded-full"></div>
-    </div>
+    <div>
+      <h2 class="section-title">Sobre mí</h2>
+      <div class="mt-6 max-w-[60ch] space-y-4 text-lg">
+        <p>
+          Me gusta combinar diseño, tecnología y buenas prácticas para resolver problemas concretos.
+          FrontStock nació así: muchos negocios chicos no tenían una herramienta moderna y simple para
+          manejar su stock, sus ventas y sus clientes.
+        </p>
+        <p>
+          Hoy reparto el tiempo entre Frontio, mi emprendimiento, y la Tecnicatura en Programación de
+          la UTN. Hablo español e inglés intermedio.
+        </p>
+      </div>
 
-    <!-- Bento Grid Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-      
-      <!-- Left side: Biography & details in Bento style (8 cols on lg) -->
-      <div class="lg:col-span-8 flex flex-col gap-6">
-        
-        <!-- Bio Card -->
-        <div 
-          class="glass-panel rounded-3xl p-8 hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between"
-          data-animate="fade-right"
-        >
-          <div class="space-y-4">
-            <h3 class="text-2xl font-bold text-white">Mi historia</h3>
-            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
-              Soy <strong class="text-white font-bold">Octavio Medina</strong>, un apasionado <strong class="text-indigo-400 font-semibold">desarrollador web full stack</strong>. Me encanta diseñar y construir aplicaciones web interactivas y funcionales, cuidando siempre los detalles estéticos, la optimización del rendimiento y una escritura limpia del código.
-            </p>
-            <p class="text-slate-400 leading-relaxed text-sm">
-              Mi objetivo es aportar soluciones innovadoras que superen las expectativas y resuelvan problemas reales para negocios y usuarios.
-            </p>
-          </div>
-        </div>
-
-        <!-- Two small Bento grid boxes in a row -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          
-          <!-- Education Card -->
-          <div 
-            class="glass-panel rounded-3xl p-6 hover:border-indigo-500/30 transition-all duration-300"
-            data-animate="fade-up"
-            data-animate-delay="100"
-          >
-            <div class="flex items-center gap-3 mb-4">
-              <div class="p-2.5 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-400">
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  stroke-width="2.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  ></path>
-                </svg>
+      <h3 class="mt-14 text-2xl">Formación</h3>
+      <ul class="mt-4 divide-y divide-line border-y border-line">
+        {
+          education.map((item) => (
+            <li class="flex items-baseline justify-between gap-x-6 py-4">
+              <div>
+                <p class="font-semibold">{item.title}</p>
+                <p class="text-muted">{item.place}</p>
               </div>
-              <h4 class="font-bold text-lg text-white">Formación</h4>
-            </div>
-            <ul class="space-y-4 text-xs md:text-sm text-slate-300">
-              <li class="relative pl-4 border-l border-indigo-500/30">
-                <span class="absolute left-[-4.5px] top-1.5 w-2 h-2 rounded-full bg-indigo-500"></span>
-                <span class="font-semibold text-white block">Tecnicatura en Programación</span>
-                <span class="text-[10px] text-slate-500 block">UTN • Cursando actualmente</span>
-              </li>
-              <li class="relative pl-4 border-l border-indigo-500/30">
-                <span class="absolute left-[-4.5px] top-1.5 w-2 h-2 rounded-full bg-indigo-500"></span>
-                <span class="font-semibold text-white block">Bootcamp Full Stack</span>
-                <span class="text-[10px] text-slate-500 block">ITBA • Completado</span>
-              </li>
-            </ul>
-          </div>
+              <p class="flex-none text-muted tabular-nums">{item.period}</p>
+            </li>
+          ))
+        }
+      </ul>
 
-          <!-- Soft Skills Card -->
-          <div 
-            class="glass-panel rounded-3xl p-6 hover:border-purple-500/30 transition-all duration-300"
-            data-animate="fade-up"
-            data-animate-delay="200"
-          >
-            <div class="flex items-center gap-3 mb-4">
-              <div class="p-2.5 bg-purple-500/10 border border-purple-500/20 rounded-xl text-purple-400">
-                <svg
-                  class="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  stroke-width="2.5"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                  ></path>
-                </svg>
-              </div>
-              <h4 class="font-bold text-lg text-white">Habilidades Blandas</h4>
-            </div>
-            
-            <!-- Tags for soft skills -->
-            <div class="flex flex-wrap gap-2 pt-1.5">
-              {
-                [
-                  "Trabajo en Equipo",
-                  "Adaptabilidad Rápida",
-                  "Proactividad",
-                  "Aprendizaje Continuo",
-                  "Resolución de Problemas",
-                  "Responsabilidad",
-                ].map((skill) => (
-                  <span class="text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-white/5 text-slate-300 font-medium hover:border-purple-500/30 hover:text-white transition-all duration-300">
-                    {skill}
+      <h3 id="certificados" class="mt-14 text-2xl">Certificados</h3>
+      <ul class="mt-4 divide-y divide-line border-y border-line">
+        {
+          certificates.map((cert) => (
+            <li>
+              <a
+                href={cert.url}
+                target="_blank"
+                rel="noopener"
+                class="group flex items-center justify-between gap-6 py-4"
+              >
+                <span>
+                  <span class="block font-semibold group-hover:text-accent">{cert.name}</span>
+                  <span class="block text-muted">
+                    {cert.issuer}, {cert.year}
                   </span>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right side: Custom vertical image container (4 cols on lg) -->
-      <div class="lg:col-span-4 flex items-center justify-center" data-animate="fade-left">
-        <div class="relative w-full h-full min-h-[350px] lg:min-h-full rounded-3xl p-1 bg-gradient-to-b from-white/10 to-white/5 border border-white/10 overflow-hidden shadow-2xl group flex items-stretch">
-          <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 z-0"></div>
-          
-          <div class="w-full rounded-[22px] overflow-hidden relative flex items-stretch">
-            <img
-              src="/Hero-Image.jpg"
-              alt="Octavio Medina"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none"
-            />
-            <!-- Gradient Overlay inside image -->
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
-            
-            <div class="absolute bottom-6 left-6 right-6 text-center space-y-1">
-              <span class="text-[10px] uppercase font-bold tracking-[0.25em] text-indigo-400 font-mono">Diseño &amp; Desarrollo</span>
-              <h4 class="text-lg font-black text-white">Creando experiencias interactivas</h4>
-            </div>
-          </div>
-        </div>
-      </div>
-      
+                </span>
+                <Icon name="external" class="size-5 flex-none text-accent" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
